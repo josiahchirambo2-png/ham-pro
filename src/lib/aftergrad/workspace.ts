@@ -5,6 +5,7 @@ export type Costs = { tuition: number; accommodation: number; transport: number;
 export type Stage = (typeof STAGES)[number];
 export type Workspace = {
   profile: typeof DEFAULT_PROFILE & { course: string };
+  profileComplete: boolean;
   saved: string[];
   stages: Record<string, Stage>;
   docs: Partial<Record<(typeof DOCS)[number], boolean>>;
@@ -15,7 +16,7 @@ export type Workspace = {
 };
 
 export const EMPTY_WORKSPACE: Workspace = {
-  profile: { ...DEFAULT_PROFILE, course: "" }, saved: [], stages: {}, docs: {}, reminders: [], tasks: [], essay: "",
+  profile: { ...DEFAULT_PROFILE, course: "" }, profileComplete: false, saved: [], stages: {}, docs: {}, reminders: [], tasks: [], essay: "",
   costs: { tuition: 26000, accommodation: 1200, transport: 300, food: 1000 },
 };
 

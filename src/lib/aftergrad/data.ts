@@ -225,4 +225,4 @@ export const DOCS = ["NRC", "Grade 12 Results", "Passport Photo", "Recommendatio
 export const STAGES = ["To Apply", "Documents Ready", "Submitted", "Interview", "Accepted", "Rejected"] as const;
 
 export const ZMW_PER_USD = 26; // estimate
-export const daysUntil = (d: string) => Math.ceil((new Date(d).getTime() - Date.now()) / 86400000);
+export const daysUntil = (d: string, now = new Date()) => Math.round((new Date(`${d}T00:00:00Z`).getTime() - Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())) / 86400000);

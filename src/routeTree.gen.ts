@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
+import { Route as AfterGraduationRouteImport } from './routes/after-graduation'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as AppAuthenticatedRouteRouteImport } from './routes/_app/_authenticated/route'
@@ -45,6 +46,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AfterGraduationRoute = AfterGraduationRouteImport.update({
+  id: '/after-graduation',
+  path: '/after-graduation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -182,6 +188,7 @@ const AppAuthenticatedStudySubjectRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/after-graduation': typeof AfterGraduationRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof OnboardingRoute
   '/appearance': typeof AppAppearanceRoute
@@ -210,6 +217,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/after-graduation': typeof AfterGraduationRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof OnboardingRoute
   '/appearance': typeof AppAppearanceRoute
@@ -240,6 +248,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteRouteWithChildren
+  '/after-graduation': typeof AfterGraduationRoute
   '/auth': typeof AuthRoute
   '/onboarding': typeof OnboardingRoute
   '/_app/_authenticated': typeof AppAuthenticatedRouteRouteWithChildren
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/after-graduation'
     | '/auth'
     | '/onboarding'
     | '/appearance'
@@ -299,6 +309,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/after-graduation'
     | '/auth'
     | '/onboarding'
     | '/appearance'
@@ -328,6 +339,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_app'
+    | '/after-graduation'
     | '/auth'
     | '/onboarding'
     | '/_app/_authenticated'
@@ -359,6 +371,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  AfterGraduationRoute: typeof AfterGraduationRoute
   AuthRoute: typeof AuthRoute
   OnboardingRoute: typeof OnboardingRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -381,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/after-graduation': {
+      id: '/after-graduation'
+      path: '/after-graduation'
+      fullPath: '/after-graduation'
+      preLoaderRoute: typeof AfterGraduationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -642,6 +662,7 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
+  AfterGraduationRoute: AfterGraduationRoute,
   AuthRoute: AuthRoute,
   OnboardingRoute: OnboardingRoute,
   ApiChatRoute: ApiChatRoute,

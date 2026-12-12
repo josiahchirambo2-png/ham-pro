@@ -2,7 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Logo } from "./logo";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "./ui/button";
-import { LogIn, LogOut, Menu, UserRound } from "lucide-react";
+import { LogIn, LogOut, Menu, UserRound, House, Bot, GraduationCap, BookOpen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { APPEARANCE_EVENT, getCourseId } from "@/lib/appearance";
@@ -18,6 +18,7 @@ const NAV = [
   { to: "/flashcards", label: "Flashcards" },
   { to: "/labs", label: "Labs" },
   { to: "/elements", label: "Elements" },
+  { to: "/after-graduation", label: "After Graduation" },
   { to: "/hamiverse", label: "KITVERSE" },
   { to: "/visualize", label: "AI Visuals" },
   { to: "/community", label: "Study Groups" },
@@ -64,7 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-background">
+    <div className="min-h-dvh flex flex-col bg-background pb-16 lg:pb-0">
       <header className="sticky top-0 z-40 border-b border-border bg-background/70 backdrop-blur-xl">
         <div className="mx-auto max-w-7xl px-4 h-16 flex items-center justify-between gap-4">
 
@@ -105,9 +106,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             )}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button size="icon" variant="ghost" className="lg:hidden"><Menu /></Button>
+                <Button size="icon" variant="ghost" className="lg:hidden" aria-label="Open menu"><Menu /></Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-72">
+              <SheetContent side="right" className="w-72 overflow-y-auto">
                 <div className="mt-8 flex flex-col gap-1">
                   {NAV.map((n) => (
                     <Link
@@ -142,6 +143,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <footer className="border-t border-border py-4 text-center text-[11px] text-muted-foreground/80">
         KIT AI © Josiah Brian Chirambo
       </footer>
+      <nav aria-label="Bottom navigation" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+        {[
+          { to: "/dashboard", label: "Home", icon: House },
+          { to: "/tutor", label: "KIT Tutor", icon: Bot },
+          { to: "/courses", label: "Courses", icon: BookOpen },
+          { to: "/after-graduation", label: "After Graduation", icon: GraduationCap },
+        ].map(({ to, label, icon: Icon }) => <Link key={to} to={to} className="flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] text-muted-foreground" activeProps={{ className: "flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-semibold text-foreground bg-muted" }}><Icon className="size-5" />{label}</Link>)}
+      </nav>
     </div>
   );
 }

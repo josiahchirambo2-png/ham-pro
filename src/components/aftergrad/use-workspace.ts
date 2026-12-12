@@ -75,7 +75,7 @@ export function useWorkspace() {
     lock.current = true;
     setPending(true);
     try {
-      const { error } = await supabase.from("aftergrad_workspaces").upsert({ user_id: account, workspace: updated as unknown as Json });
+      const { error } = await supabase.from("aftergrad_workspaces").upsert({ user_id: account, workspace: updated as unknown as NonNullable<Json> });
       if (error) { toast.error("Could not save your changes. Please try again online."); return false; }
       if (currentAccount.current !== account) return false;
       setWorkspace(updated);
